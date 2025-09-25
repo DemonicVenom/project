@@ -1,0 +1,542 @@
+/* Inside the <style> block in <head> */
+
+/* Universal Reset and Box Model */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif; /* Use a common system font */
+}
+/* Enhanced Navigation Styling */
+nav {
+    /* Use flex to align items vertically and horizontally */
+    display: flex;
+    justify-content: space-between; /* Puts logo on the left, links on the right */
+    align-items: center;
+    padding: 18px 40px; /* More vertical padding for a premium feel */
+    background-color: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* Subtle shadow */
+    position: sticky; /* Optional: Keep the nav visible when scrolling */
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-svg {
+    display: flex;
+    align-items: center;
+    font-size: 1.3em; /* Slightly larger logo text */
+    font-weight: 800;
+    color: #007bff;
+    /* Remove any inline style for margin-left if possible, manage separation here */
+}
+
+.logo-svg svg {
+    margin-right: 6px; /* Space between icon and text */
+}
+
+nav a {
+    color: #007bff; /* Use dark header color for text */
+    text-decoration: none;
+    margin-left: 30px; /* Increased horizontal separation for links */
+    font-weight: 600;
+    font-size: 1em;
+    padding: 5px 0; /* Creates clickable area without disrupting flow */
+    position: relative;
+}
+
+/* Modern Hover Effect: Underline slide-in */
+nav a:after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    display: block;
+    margin-top: 5px;
+    left: 0;
+    background: var(--cta-color); /* Use the bright CTA color */
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: #007bff; /* Change link color on hover */
+}
+
+nav a:hover:after {
+    width: 100%; /* Line slides in on hover */
+}
+
+/* Responsiveness for Mobile */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column; /* Stack logo and links vertically */
+        padding: 15px 20px;
+    }
+    nav a {
+        margin: 5px 10px; /* Adjusted margins for stacked links */
+    }
+    .logo-svg {
+        margin-bottom: 10px; /* Space below the logo when stacked */
+    }
+}
+/* Base Body Styles */
+body {
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f8fb; /* Light background for the brand aesthetic */
+}
+
+/* Responsive Containers (for all sections) */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- NEW HERO SECTION STYLING --- */
+#hero {
+    /* Set a minimum height for the section */
+    min-height: 85vh; 
+    display: flex;
+    align-items: center;
+    background-color: #e6f0ff; /* Light blue background */
+    text-align: center; /* Default for mobile */
+}
+
+/* Flexbox for the two-column layout on larger screens */
+.hero-main {
+    display: flex;
+    flex-direction: column; /* Stacks on mobile */
+    align-items: center;
+    gap: 40px;
+    padding: 60px 20px;
+    width: 100%;
+}
+
+.hero-text {
+    max-width: 600px;
+    text-align: center; /* Left-align for desktop */
+}
+
+.hero-text h1 {
+    font-size: clamp(2.5em, 5vw, 4em); /* Larger font for impact */
+    margin-bottom: 0.5em;
+    line-height: 1.1;
+    color: var(--header-color);
+}
+
+.hero-text p {
+    font-size: clamp(1em, 2vw, 1.25em);
+    margin-bottom: 2em;
+    line-height: 1.6;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--cta-color);
+    color: white;
+    padding: 18px 36px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.cta-button:hover {
+    background-color: var(--header-color);
+    transform: translateY(-2px); /* Subtle lift on hover */
+}
+
+/* Product Visuals */
+.product-visual {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    padding-bottom: 50px; /* Space for the tagline */
+    text-align: center;
+}
+
+/* UPDATED .product-bottle CSS */
+.product-bottle {
+    position: relative;
+    width: 100%;
+    height: auto;
+    /* Apply the 3D effect and shadow to the container, which holds the image */
+    transform: rotateX(10deg) rotateY(10deg);
+    transform-style: preserve-3d;
+    filter: drop-shadow(10px 10px 15px rgba(0,0,0,0.2));
+    /* Add padding/margin if the image has transparent space you need to crop */
+}
+
+
+
+.product-visual svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: #f0f0f0;
+}
+
+
+/* --- NEW FOUNDATION SECTION STYLING --- */
+#foundation {
+    background-color: var(--light-background);
+}
+
+.section-subtext {
+    text-align: center;
+    color: #666;
+    margin-bottom: 40px;
+    font-size: 1.1em;
+}
+
+.feature-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    flex: 1 1 280px;
+    text-align: center;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card .icon {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: var(--cta-color); /* Use bright color for icons */
+}
+
+.feature-card h3 {
+    color: var(--header-color);
+    margin-bottom: 10px;
+}
+
+.source-footnote {
+    text-align: center;
+    font-size: 0.8em;
+    color: #999;
+    margin-top: 10px;
+    padding-bottom: 40px;
+}
+
+
+
+/* Desktop Styles (768px and up) */
+@media (min-width: 768px) {
+    .hero-main {
+        flex-direction: row; /* Two-column layout */
+        justify-content: center;
+        text-align: left; /* Left align for desktop */
+        padding: 80px 20px;
+    }
+    .hero-text {
+        text-align: left; /* Text aligns to the left */
+    }
+    .hero-visual {
+        max-width: 450px; /* Adjust max width for the visual */
+    }
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: #00bfff; /* Bright blue CTA color */
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+/* Responsiveness adjustments */
+@media (max-width: 768px) {
+    #hero h1 {
+        font-size: 2em;
+    }
+}
+/* Inside the <style> block in <head> */
+
+/* Headings */
+h2 {
+    color: #007bff;
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 25px;
+    font-size: 2em;
+}
+
+/* Benefit Grid (Responsive layout) */
+.benefit-grid {
+    display: flex;
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+    gap: 20px;
+    justify-content: center;
+    padding-bottom: 50px;
+}
+
+.benefit-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    flex: 1 1 300px; /* Flexible and ensures a minimum width */
+    text-align: center;
+}
+
+.benefit-card .icon {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+/* Flowchart Styling */
+.flowchart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+.step-label {
+    padding: 12px 20px;
+    border-radius: 20px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.highlight-resveratrol { background-color: #8cceff; }
+.highlight-activate { background-color: #00aaff; }
+.highlight-boost { background-color: #007bff; }
+.highlight-enhanced { background-color: #0056b3; }
+
+.flow-arrow {
+    font-size: 1.5em;
+    color: #007bff;
+    margin: 5px 0;
+}
+
+footer {
+  background: #e6f0ff; /* Match hero/light brand section */
+  color: #333; /* Dark text for readability */
+  padding: 2rem 1rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap; 
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-bottom: 1px solid rgba(0, 123, 255, 0.15);
+  padding-bottom: 1rem;
+}
+
+.footer-brand {
+  flex: 1 1 300px;
+}
+
+.footer-brand .logo-svg {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #007bff; /* Brand blue */
+  margin-bottom: 0.5rem;
+}
+
+.footer-brand .logo-svg span {
+  color: #007bff; /* Keep text consistent with brand blue */
+}
+
+.footer-brand p {
+  font-size: 0.9rem;
+  color: #666; /* Softer gray */
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  flex: 1 1 300px;
+  justify-content: flex-end;
+}
+
+.footer-links a {
+  color: #007bff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.2s ease-in-out;
+}
+
+.footer-links a:after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  display: block;
+  margin-top: 5px;
+  left: 0;
+  background: #00bfff; /* CTA bright blue */
+  transition: width 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #00bfff;
+}
+
+.footer-links a:hover:after {
+  width: 100%;
+}
+
+.footer-disclaimer {
+  max-width: 1100px;
+  margin: 1rem auto 0 auto;
+  font-size: 0.8rem;
+  color: #666;
+  text-align: center;
+  line-height: 1.5;
+  padding-top: 1rem;
+}
+#imagery-style {
+  padding: 60px 20px;
+  background: #f4f8fb; /* match brand background */
+  text-align: center;
+}
+
+#imagery-style h2 {
+  color: #007bff;
+  font-size: 2.2em;
+  margin-bottom: 20px;
+}
+
+.imagery-intro {
+  max-width: 800px;
+  margin: 0 auto 40px;
+  font-size: 1.1em;
+  color: #444;
+  line-height: 1.6;
+}
+
+.imagery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+.imagery-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  overflow: hidden;
+  flex: 1 1 300px;
+  max-width: 340px;
+  text-align: left;
+  transition: transform 0.3s;
+}
+
+.imagery-card:hover {
+  transform: translateY(-5px);
+}
+
+.imagery-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.imagery-card h3 {
+  font-size: 1.2em;
+  color: #007bff;
+  margin: 15px;
+}
+
+.imagery-card p {
+  font-size: 0.95em;
+  color: #555;
+  margin: 0 15px 20px;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .imagery-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+.chart {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 220px;
+  width: 60%;
+  margin: 20px auto;
+  border-left: 2px solid #ccc;
+  border-bottom: 2px solid #ccc;
+  padding: 20px;
+}
+
+.bar {
+  width: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  font-weight: bold;
+}
+
+.fill {
+  width: 60%;
+  background: #6bb8ff;
+  border-radius: 6px 6px 0 0;
+  transform-origin: bottom;   /* important: animate from bottom */
+}
+
+.bar1 .fill {
+  height: 100px;
+  background: #a5d8ff;
+  animation: grow1 3s infinite alternate ease-in-out;
+}
+
+.bar2 .fill {
+  height: 160px;
+  background: #005b96;
+  animation: grow2 3s infinite alternate ease-in-out;
+}
+
+@keyframes grow1 {
+  0% { transform: scaleY(0.9); }
+  50% { transform: scaleY(1.1); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes grow2 {
+  0% { transform: scaleY(0.85); }
+  50% { transform: scaleY(1.15); }
+  100% { transform: scaleY(1); }
+}
